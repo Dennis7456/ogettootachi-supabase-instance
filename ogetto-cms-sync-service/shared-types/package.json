@@ -1,0 +1,27 @@
+{
+  "name": "@ogetto/cms-shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for Ogetto CMS integration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "typescript",
+    "types",
+    "cms",
+    "hygraph",
+    "supabase"
+  ],
+  "author": "Ogetto Law Firm",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.2.2"
+  }
+}

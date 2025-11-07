@@ -1,0 +1,72 @@
+type TeamMember @model {
+  id: ID! @isUnique
+  email: String! @isUnique
+  firstName: String!
+  lastName: String!
+  title: String!
+  bio: RichText
+  profileImage: Asset @relation(name: "TeamMemberProfileImage")
+  displayOrder: Int @defaultValue(value: 0)
+  featured: Boolean @defaultValue(value: false)
+  supabaseUserId: String @isUnique
+  
+  # Relationships
+  practiceAreas: [PracticeArea!]! @relation(name: "TeamMemberPracticeAreas")
+  education: [Education!]! @relation(name: "TeamMemberEducation")
+  experience: [Experience!]! @relation(name: "TeamMemberExperience")
+  publications: [Publication!]! @relation(name: "TeamMemberPublications")
+  insights: [Insight!]! @relation(name: "InsightAuthor")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}
+
+type Education @model {
+  id: ID! @isUnique
+  institution: String!
+  degree: String!
+  field: String
+  graduationYear: Int
+  description: String
+  
+  # Relationships
+  teamMember: TeamMember! @relation(name: "TeamMemberEducation")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}
+
+type Experience @model {
+  id: ID! @isUnique
+  organization: String!
+  position: String!
+  startDate: Date!
+  endDate: Date
+  current: Boolean @defaultValue(value: false)
+  description: RichText
+  
+  # Relationships
+  teamMember: TeamMember! @relation(name: "TeamMemberExperience")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}
+
+type Publication @model {
+  id: ID! @isUnique
+  title: String!
+  publisher: String
+  publicationDate: Date
+  url: String
+  description: String
+  
+  # Relationships
+  teamMember: TeamMember! @relation(name: "TeamMemberPublications")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}

@@ -1,0 +1,54 @@
+{
+  "project": {
+    "name": "Ogetto Law Firm CMS",
+    "description": "Headless CMS for managing law firm public content including practice areas, team profiles, insights, resources, and job postings",
+    "region": "us-east-1",
+    "plan": "starter"
+  },
+  "environments": {
+    "development": {
+      "name": "Development",
+      "description": "Development environment for testing content changes",
+      "stage": "DRAFT"
+    },
+    "staging": {
+      "name": "Staging", 
+      "description": "Staging environment for content review before production",
+      "stage": "PUBLISHED"
+    },
+    "production": {
+      "name": "Production",
+      "description": "Production environment serving live website content",
+      "stage": "PUBLISHED"
+    }
+  },
+  "locales": [
+    {
+      "apiId": "en",
+      "displayName": "English",
+      "isDefault": true
+    }
+  ],
+  "assets": {
+    "uploadLimits": {
+      "maxFileSize": "10MB",
+      "allowedTypes": ["image/jpeg", "image/png", "image/webp", "application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
+    },
+    "transformations": {
+      "enabled": true,
+      "formats": ["webp", "avif"],
+      "quality": 85
+    }
+  },
+  "webhooks": {
+    "enabled": true,
+    "events": [
+      "create",
+      "update", 
+      "delete",
+      "publish",
+      "unpublish"
+    ],
+    "includeStages": ["PUBLISHED", "DRAFT"]
+  }
+}

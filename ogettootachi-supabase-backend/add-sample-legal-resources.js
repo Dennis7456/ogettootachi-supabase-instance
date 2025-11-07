@@ -56,7 +56,7 @@ async function addSampleLegalResources() {
         file_url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
         file_type: 'application/pdf',
         file_size: 40960,
-        title: 'Ogetto, Otachi & Co. Advocates - Firm Brochure',
+        title: 'Ogeto, Otachi & Co. Advocates - Firm Brochure',
         description: 'Learn about our firm, our team, and our legal services.',
         category: 'Legal Resources - Firm Information',
         is_public: true,

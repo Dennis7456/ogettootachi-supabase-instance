@@ -1,4 +1,4 @@
-# Ogetto Otachi Law Firm - Backend Application
+# Ogeto Otachi Law Firm - Backend Application
 
 ## 📋 Table of Contents
 - [Overview](#overview)
@@ -18,7 +18,7 @@
 
 ## 🏢 Overview
 
-The Ogetto Otachi Law Firm backend is a comprehensive Supabase-based backend-as-a-service (BaaS) solution that provides a robust foundation for the law firm's digital operations. Built on PostgreSQL with real-time capabilities, the backend handles authentication, data management, file storage, and business logic through Edge Functions.
+The Ogeto Otachi Law Firm backend is a comprehensive Supabase-based backend-as-a-service (BaaS) solution that provides a robust foundation for the law firm's digital operations. Built on PostgreSQL with real-time capabilities, the backend handles authentication, data management, file storage, and business logic through Edge Functions.
 
 ### Key Highlights
 - **Supabase BaaS**: PostgreSQL database with real-time subscriptions
@@ -451,7 +451,7 @@ CREATE POLICY "Admins can view all profiles" ON profiles
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd ogettootachi-supabase-backend
+   cd ogetootachi-supabase-backend
    ```
 
 2. **Install dependencies**
@@ -748,7 +748,7 @@ supabase migration list
 
 ## 📄 License
 
-This project is proprietary software for Ogetto Otachi Law Firm.
+This project is proprietary software for Ogeto Otachi Law Firm.
 
 ## 🤝 Contributing
 
@@ -767,4 +767,4 @@ This project is proprietary software for Ogetto Otachi Law Firm.
 
 ---
 
-**Built with ❤️ for Ogetto Otachi Law Firm**
+**Built with ❤️ for Ogeto Otachi Law Firm**

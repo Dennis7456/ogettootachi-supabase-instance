@@ -1,7 +1,7 @@
 {
-  "name": "ogettootachi-supabase-backend",
+  "name": "ogetootachi-supabase-backend",
   "version": "1.0.0",
-  "description": "Backend for Ogetto Otachi law firm website using Supabase",
+  "description": "Backend for Ogeto Otachi law firm website using Supabase",
   "main": "src/index.js",
   "scripts": {
     "test": "jest --watchAll --coverage",

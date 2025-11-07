@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  sync-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: production
+    image: ogetto-cms-sync-service:latest
+    container_name: ogetto-cms-sync-service
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      - NODE_ENV=production
+      - PORT=${PORT:-3000}
+      - HYGRAPH_ENDPOINT=${HYGRAPH_ENDPOINT}
+      - HYGRAPH_TOKEN=${HYGRAPH_TOKEN}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - SYNC_RETRY_ATTEMPTS=${SYNC_RETRY_ATTEMPTS:-3}
+      - SYNC_RETRY_DELAY_MS=${SYNC_RETRY_DELAY_MS:-1000}
+      - SYNC_MAX_RETRY_DELAY_MS=${SYNC_MAX_RETRY_DELAY_MS:-30000}
+      - SENTRY_DSN=${SENTRY_DSN}
+    depends_on:
+      - redis
+    networks:
+      - sync-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${PORT:-3000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: ogetto-cms-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - sync-network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  sync-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+    driver: local

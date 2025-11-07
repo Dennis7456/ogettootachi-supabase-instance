@@ -1,0 +1,32 @@
+enum ResourceType {
+  WHITEPAPER
+  CASE_STUDY
+  LEGAL_GUIDE
+  FORM
+  CHECKLIST
+}
+
+enum AccessLevel {
+  PUBLIC
+  REGISTERED
+  PREMIUM
+}
+
+type Resource @model {
+  id: ID! @isUnique
+  title: String!
+  slug: String! @isUnique
+  description: RichText
+  resourceType: ResourceType!
+  file: Asset @relation(name: "ResourceFile")
+  downloadCount: Int @defaultValue(value: 0)
+  accessLevel: AccessLevel! @defaultValue(value: PUBLIC)
+  supabaseId: String @isUnique
+  
+  # Relationships
+  practiceAreas: [PracticeArea!]! @relation(name: "ResourcePracticeAreas")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}

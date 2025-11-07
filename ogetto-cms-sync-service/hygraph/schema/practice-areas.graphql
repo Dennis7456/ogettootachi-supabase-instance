@@ -1,0 +1,21 @@
+type PracticeArea @model {
+  id: ID! @isUnique
+  name: String!
+  slug: String! @isUnique
+  description: RichText
+  shortDescription: String
+  icon: Asset @relation(name: "PracticeAreaIcon")
+  featured: Boolean @defaultValue(value: false)
+  displayOrder: Int @defaultValue(value: 0)
+  supabaseId: String @isUnique
+  
+  # Relationships
+  teamMembers: [TeamMember!]! @relation(name: "TeamMemberPracticeAreas")
+  insights: [Insight!]! @relation(name: "InsightPracticeAreas")
+  resources: [Resource!]! @relation(name: "ResourcePracticeAreas")
+  jobPostings: [JobPosting!]! @relation(name: "JobPostingPracticeArea")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}

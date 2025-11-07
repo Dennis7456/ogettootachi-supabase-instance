@@ -119,7 +119,7 @@ BEGIN
 
     -- Insert message replies
     INSERT INTO message_replies (message_id, sender_id, sender_name, sender_email, reply_subject, reply_content) VALUES
-    (business_msg_id, zacharia_id, 'Zacharia Ogeka', 'zacharia.ogeka@ogettootachi.com', 'Re: Business Contract Review - Next Steps', 'Dear Michael,
+    (business_msg_id, zacharia_id, 'Zacharia Ogeka', 'zacharia.ogeka@ogetootachi.com', 'Re: Business Contract Review - Next Steps', 'Dear Michael,
 
 Thank you for reaching out regarding your business partnership. I''d be happy to assist you with contract review and company registration.
 
@@ -134,7 +134,7 @@ Please let me know your preferred time for a meeting.
 Best regards,
 Zacharia Ogeka
 Senior Corporate Attorney'),
-    (employment_msg_id, ann_id, 'Ann Kamau', 'ann.kamau@ogettootachi.com', 'Re: Employment Dispute - Initial Assessment', 'Dear Grace,
+    (employment_msg_id, ann_id, 'Ann Kamau', 'ann.kamau@ogetootachi.com', 'Re: Employment Dispute - Initial Assessment', 'Dear Grace,
 
 I understand this is a difficult situation. Based on your description, you may have a strong case for wrongful termination.
 
@@ -149,7 +149,7 @@ I''ve scheduled a consultation for next week. Please bring these documents.
 Regards,
 Ann Kamau
 Employment Law Specialist'),
-    (property_msg_id, lorna_id, 'Lorna Maryvin', 'lorna.maryvin@ogettootachi.com', 'Re: Property Dispute - Resolution Update', 'Dear David,
+    (property_msg_id, lorna_id, 'Lorna Maryvin', 'lorna.maryvin@ogetootachi.com', 'Re: Property Dispute - Resolution Update', 'Dear David,
 
 Great news! I''ve successfully negotiated with your neighbor''s attorney. They have agreed to:
 - Remove the encroaching fence
@@ -161,7 +161,7 @@ The settlement documents are ready for your review. Please come to the office to
 Best regards,
 Lorna Maryvin
 Property Law Attorney'),
-    (divorce_msg_id, admin_id, 'Test Admin User', 'admin@ogettootachi.com', 'Re: Divorce Consultation - Urgent Response', 'Dear Sarah,
+    (divorce_msg_id, admin_id, 'Test Admin User', 'admin@ogetootachi.com', 'Re: Divorce Consultation - Urgent Response', 'Dear Sarah,
 
 I understand the urgency of your situation. Asset hiding in divorce cases requires immediate legal intervention.
 
@@ -175,7 +175,7 @@ I''ve cleared my schedule for tomorrow. Can you come in at 2 PM?
 Regards,
 Test Admin User
 Managing Partner'),
-    (criminal_msg_id, samson_id, 'Samson Mmbusia', 'samson.mmbusia@ogettootachi.com', 'Re: Criminal Defense Consultation - Initial Response', 'Dear Elizabeth,
+    (criminal_msg_id, samson_id, 'Samson Mmbusia', 'samson.mmbusia@ogetootachi.com', 'Re: Criminal Defense Consultation - Initial Response', 'Dear Elizabeth,
 
 I understand your concern for your son. First-time offenses often have favorable outcomes with proper legal representation.
 

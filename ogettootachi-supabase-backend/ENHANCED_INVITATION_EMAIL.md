@@ -2,7 +2,7 @@
 
 ## Overview
 
-The invitation email template has been completely redesigned to match the overall theme and visual aesthetics of the Ogetto, Otachi & Company Advocates application. The new template provides a professional, modern, and engaging experience for new staff members.
+The invitation email template has been completely redesigned to match the overall theme and visual aesthetics of the Ogeto, Otachi & Company Advocates application. The new template provides a professional, modern, and engaging experience for new staff members.
 
 ## Design Features
 

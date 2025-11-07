@@ -34,7 +34,7 @@ If you can't create the policy, you can temporarily disable RLS:
 3. **Disable Row Level Security** (temporarily)
 
 ### **Step 5: Test the Fix**
-1. Visit your Firebase site: https://ogetto-otachi-law-firm.web.app
+1. Visit your Firebase site: https://ogeto-otachi-law-firm.web.app
 2. Navigate to Practice Areas page
 3. Check if practice areas are now visible
 

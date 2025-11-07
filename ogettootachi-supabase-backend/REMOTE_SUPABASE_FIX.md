@@ -133,9 +133,9 @@ WHERE tablename IN ('blog_posts', 'blog_post_files', 'job_postings');
 
 ## Files Modified
 
-- `ogetto-otachi-frontend/src/components/StaffDashboard.jsx` - Fixed admin API call
-- `ogettootachi-supabase-backend/remote-migrations.sql` - Migration script for remote instance
-- `ogettootachi-supabase-backend/REMOTE_SUPABASE_FIX.md` - This documentation
+- `ogeto-otachi-frontend/src/components/StaffDashboard.jsx` - Fixed admin API call
+- `ogetootachi-supabase-backend/remote-migrations.sql` - Migration script for remote instance
+- `ogetootachi-supabase-backend/REMOTE_SUPABASE_FIX.md` - This documentation
 
 ## Next Steps
 

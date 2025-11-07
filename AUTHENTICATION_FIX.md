@@ -121,10 +121,10 @@ The test users are only for local development and won't affect production.
 
 ## Files Modified
 
-- `ogetto-otachi-frontend/src/components/NotificationBell.jsx` - Fixed variable reference
-- `ogettootachi-supabase-backend/create-test-user.js` - Staff user creation script
-- `ogettootachi-supabase-backend/create-admin-user.js` - Admin user creation script
-- `ogettootachi-supabase-backend/AUTHENTICATION_FIX.md` - This documentation
+- `ogeto-otachi-frontend/src/components/NotificationBell.jsx` - Fixed variable reference
+- `ogetootachi-supabase-backend/create-test-user.js` - Staff user creation script
+- `ogetootachi-supabase-backend/create-admin-user.js` - Admin user creation script
+- `ogetootachi-supabase-backend/AUTHENTICATION_FIX.md` - This documentation
 
 ## Test Credentials Summary
 

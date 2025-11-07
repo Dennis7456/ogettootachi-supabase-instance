@@ -1,0 +1,33 @@
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum JobStatus {
+  ACTIVE
+  PAUSED
+  CLOSED
+}
+
+type JobPosting @model {
+  id: ID! @isUnique
+  title: String!
+  slug: String! @isUnique
+  description: RichText!
+  requirements: RichText
+  location: String!
+  employmentType: EmploymentType!
+  salaryRange: String
+  applicationDeadline: DateTime
+  status: JobStatus! @defaultValue(value: ACTIVE)
+  supabaseId: String @isUnique
+  
+  # Relationships
+  practiceArea: PracticeArea @relation(name: "JobPostingPracticeArea")
+  
+  # Timestamps
+  createdAt: DateTime! @defaultValue(value: NOW)
+  updatedAt: DateTime! @updatedAt
+}

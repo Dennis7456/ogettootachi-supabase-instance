@@ -6,7 +6,7 @@ const supabaseUrl = 'https://szbjuskqrfthmjehknly.supabase.co';
 const supabaseKey = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6Ymp1c2txcmZ0aG1qZWhrbmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE5NzI5NzQsImV4cCI6MjA0NzU0ODk3NH0.YOUR_ACTUAL_KEY_HERE';
 
 console.log('⚠️  Please replace the supabaseKey with your actual anon key from your frontend .env file');
-console.log('   You can find it in: ogetto-otachi-frontend/.env or ogetto-otachi-frontend/.env.local');
+console.log('   You can find it in: ogeto-otachi-frontend/.env or ogeto-otachi-frontend/.env.local');
 console.log('   Look for VITE_SUPABASE_ANON_KEY=...\n');
 
 const supabase = createClient(supabaseUrl, supabaseKey);

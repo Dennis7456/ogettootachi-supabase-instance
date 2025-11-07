@@ -127,18 +127,18 @@ The `appointments` table includes:
 
 2. **Run Backend Tests**
    ```
-   cd ogettootachi-supabase-backend
+   cd ogetootachi-supabase-backend
    npm test
    ```
 
 3. **Run Frontend Tests**
    ```
-   cd ogetto-otachi-frontend
+   cd ogeto-otachi-frontend
    npm test
    ```
 
 4. **Run E2E Tests**
    ```
-   cd ogetto-otachi-frontend
+   cd ogeto-otachi-frontend
    npm run test:e2e
    ``` 

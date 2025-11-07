@@ -181,7 +181,7 @@ supabase start
 node reset-db-and-create-test-users.js
 
 # 3. Start frontend
-cd ../ogetto-otachi-frontend
+cd ../ogeto-otachi-frontend
 npm run dev
 ```
 
