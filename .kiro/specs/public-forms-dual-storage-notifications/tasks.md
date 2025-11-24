@@ -18,7 +18,7 @@ This implementation plan breaks down the dual-storage content management system 
   - Create MessagePriority enum (low, normal, high, urgent)
   - _Requirements: 1.2, 1.8_
 
-- [ ] 1.3 Create PracticeArea model in Hygraph
+- [x] 1.3 Create PracticeArea model in Hygraph
   - Add fields: supabaseId, name, slug, description (RichText), icon, displayOrder, status, syncStatus, lastSyncedAt
   - _Requirements: 1.3_
 
