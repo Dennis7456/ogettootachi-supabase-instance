@@ -12,7 +12,7 @@ This implementation plan breaks down the dual-storage content management system 
   - Create AppointmentStatus enum (pending, confirmed, completed, cancelled)
   - _Requirements: 1.1, 1.8_
 
-- [ ] 1.2 Create ContactMessage model in Hygraph with all required fields
+- [x] 1.2 Create ContactMessage model in Hygraph with all required fields
   - Add fields: supabaseId, name, email, phone, subject, message, practiceArea, status, priority, syncStatus, lastSyncedAt
   - Create MessageStatus enum (new, read, responded, archived)
   - Create MessagePriority enum (low, normal, high, urgent)
