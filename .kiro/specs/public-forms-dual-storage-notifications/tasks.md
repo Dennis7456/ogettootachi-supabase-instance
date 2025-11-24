@@ -31,12 +31,12 @@ This implementation plan breaks down the dual-storage content management system 
   - Create BlogCategory enum (FirmNews, LegalInsights, CaseStudies, IndustryUpdates)
   - _Requirements: 1.5_
 
-- [ ] 1.6 Create JobPosting model in Hygraph
+- [x] 1.6 Create JobPosting model in Hygraph
   - Add fields: supabaseId, title, slug, description (RichText), requirements, location, employmentType, salaryRange, status, publishedAt, expiresAt, syncStatus, lastSyncedAt
   - Create EmploymentType enum (FullTime, PartTime, Contract, Internship)
   - _Requirements: 1.6_
 
-- [ ] 1.7 Create common SyncStatus and PublishStatus enums
+- [x] 1.7 Create common SyncStatus and PublishStatus enums
   - SyncStatus: synced, pending, failed, conflict
   - PublishStatus: draft, published, archived
   - _Requirements: 1.8_
