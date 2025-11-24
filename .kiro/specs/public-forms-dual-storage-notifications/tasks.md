@@ -42,37 +42,37 @@ This implementation plan breaks down the dual-storage content management system 
   - _Requirements: 1.8_
 
 - [ ] 2. Update Supabase schema with sync fields
-- [ ] 2.1 Add sync fields to appointments table
+- [x] 2.1 Add sync fields to appointments table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ)
   - Create index on hygraph_id for faster lookups
   - _Requirements: 2.1, 6.3_
 
-- [ ] 2.2 Add sync fields to contact_messages table
+- [x] 2.2 Add sync fields to contact_messages table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ)
   - Create index on hygraph_id
   - _Requirements: 2.2, 6.3_
 
-- [ ] 2.3 Add sync fields to practice_areas table
+- [x] 2.3 Add sync fields to practice_areas table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ)
   - Create index on hygraph_id
   - _Requirements: 2.3, 6.7_
 
-- [ ] 2.4 Create firm_information table in Supabase
+- [x] 2.4 Create firm_information table in Supabase
   - Create table with columns: id, key (UNIQUE), content (JSONB), version, hygraph_id, sync_status, last_synced_at, created_at, updated_at
   - Add RLS policies for authenticated users
   - _Requirements: 7.1-7.6_
 
-- [ ] 2.5 Add sync fields to profiles table
+- [x] 2.5 Add sync fields to profiles table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ), bio (TEXT)
   - Create index on hygraph_id
   - _Requirements: 2.4, 6.7_
 
-- [ ] 2.6 Add sync fields to blog_posts table
+- [x] 2.6 Add sync fields to blog_posts table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ)
   - Create index on hygraph_id
   - _Requirements: 2.5, 6.7_
 
-- [ ] 2.7 Add sync fields to job_postings table
+- [x] 2.7 Add sync fields to job_postings table
   - Add columns: hygraph_id (TEXT UNIQUE), sync_status (TEXT DEFAULT 'pending'), last_synced_at (TIMESTAMPTZ)
   - Create index on hygraph_id
   - _Requirements: 2.6, 6.7_
