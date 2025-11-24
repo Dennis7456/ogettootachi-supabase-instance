@@ -26,7 +26,7 @@ This implementation plan breaks down the dual-storage content management system 
   - Add fields: supabaseId, key, content (Json), version, syncStatus, lastSyncedAt
   - _Requirements: 1.7_
 
-- [ ] 1.5 Create BlogPost model in Hygraph
+- [x] 1.5 Create BlogPost model in Hygraph
   - Add fields: supabaseId, title, slug, content (RichText), excerpt, category, featuredImage, author, tags, status, publishedAt, syncStatus, lastSyncedAt
   - Create BlogCategory enum (FirmNews, LegalInsights, CaseStudies, IndustryUpdates)
   - _Requirements: 1.5_
