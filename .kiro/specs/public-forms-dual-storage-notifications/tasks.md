@@ -22,7 +22,7 @@ This implementation plan breaks down the dual-storage content management system 
   - Add fields: supabaseId, name, slug, description (RichText), icon, displayOrder, status, syncStatus, lastSyncedAt
   - _Requirements: 1.3_
 
-- [ ] 1.4 Create FirmInformation model in Hygraph
+- [x] 1.4 Create FirmInformation model in Hygraph
   - Add fields: supabaseId, key, content (Json), version, syncStatus, lastSyncedAt
   - _Requirements: 1.7_
 
