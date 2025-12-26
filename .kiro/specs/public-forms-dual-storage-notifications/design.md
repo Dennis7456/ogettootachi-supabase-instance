@@ -19,7 +19,7 @@ This document outlines the technical design for a comprehensive dual-storage con
 - **Primary Database**: Supabase (PostgreSQL)
 - **CMS**: Hygraph (GraphQL)
 - **Email Service**: Mailjet
-- **AI/ML**: OpenAI GPT-4 with RAG
+- **Chatbot**: Rule-based with keyword matching (no external AI costs)
 - **Backend**: Supabase Edge Functions (Deno)
 - **Caching**: Redis (optional for performance)
 
@@ -816,11 +816,17 @@ async function sendNotifications(submissionType: 'appointment' | 'contact', data
 
 ## AI Chatbot Design
 
-### RAG (Retrieval-Augmented Generation) Architecture
+### Rule-Based Chatbot Architecture (No External AI Costs)
 
 ```
-User Query → Intent Detection → Knowledge Retrieval → Context Assembly → LLM Generation → Response
+User Query → Intent Detection → Knowledge Retrieval → Template-Based Response → Response
 ```
+
+The chatbot uses a rule-based approach with:
+- **Keyword matching** for intent detection
+- **Template-based responses** for common queries
+- **Direct database queries** for dynamic content
+- **No external API calls** - completely free to operate
 
 #### Knowledge Base Structure
 
@@ -943,7 +949,7 @@ async function querySupabase(query: string, contentTypes: string[]): Promise<Kno
 }
 ```
 
-#### Response Generation
+#### Response Generation (Template-Based)
 
 ```typescript
 async function generateResponse(
@@ -953,28 +959,41 @@ async function generateResponse(
   context: ConversationContext
 ): Promise<ChatbotResponse> {
   
-  // Build prompt with retrieved knowledge
-  const prompt = buildPrompt(query, knowledge, context)
+  // Use template-based responses based on intent
+  let response: string
   
-  // Call OpenAI API
-  const completion = await openai.chat.completions.create({
-    model: 'gpt-4',
-    messages: [
-      {
-        role: 'system',
-        content: SYSTEM_PROMPT
-      },
-      ...context.previous_messages,
-      {
-        role: 'user',
-        content: prompt
-      }
-    ],
-    temperature: 0.7,
-    max_tokens: 500
-  })
-  
-  const response = completion.choices[0].message.content
+  switch (intent.type) {
+    case ChatbotIntent.BOOK_APPOINTMENT:
+      response = "I'd be happy to help you schedule a consultation! Please fill out the appointment form below with your preferred date and time."
+      break
+      
+    case ChatbotIntent.SEND_MESSAGE:
+      response = "I can help you send a message to our team. Please fill out the contact form below and we'll get back to you within 24 hours."
+      break
+      
+    case ChatbotIntent.LEARN_PRACTICE_AREAS:
+      response = formatPracticeAreasResponse(knowledge)
+      break
+      
+    case ChatbotIntent.LEARN_TEAM:
+      response = formatTeamResponse(knowledge)
+      break
+      
+    case ChatbotIntent.LEARN_FIRM_INFO:
+      response = formatFirmInfoResponse(knowledge)
+      break
+      
+    case ChatbotIntent.LEARN_NEWS:
+      response = formatNewsResponse(knowledge)
+      break
+      
+    case ChatbotIntent.LEARN_CAREERS:
+      response = formatCareersResponse(knowledge)
+      break
+      
+    default:
+      response = "I'm here to help you learn about our law firm, book appointments, or send messages to our team. What would you like to know?"
+  }
   
   // Determine if form is needed
   const requiresForm = intent.type === ChatbotIntent.BOOK_APPOINTMENT || 
@@ -990,16 +1009,51 @@ async function generateResponse(
   }
 }
 
-const SYSTEM_PROMPT = `You are a helpful AI assistant for Ogetto, Otachi & Co. Advocates, a law firm in Kenya.
-Your role is to:
-1. Answer questions about the firm's practice areas, team members, and services
-2. Help users book appointments or send messages to the firm
-3. Provide accurate information based on the knowledge base provided
-4. Be professional, friendly, and concise
-5. Always cite your sources when providing information
-6. If you don't know something, admit it and suggest contacting the firm directly
+// Template formatting functions
+function formatPracticeAreasResponse(knowledge: KnowledgeResult[]): string {
+  if (knowledge.length === 0) {
+    return "We offer a wide range of legal services. Please visit our Practice Areas page for more information."
+  }
+  
+  const areas = knowledge.map(k => `• ${k.title}: ${k.content.substring(0, 100)}...`).join('\n')
+  return `Here are our practice areas:\n\n${areas}\n\nWould you like to schedule a consultation in any of these areas?`
+}
 
-When users want to book an appointment or send a message, guide them to fill out the appropriate form.`
+function formatTeamResponse(knowledge: KnowledgeResult[]): string {
+  if (knowledge.length === 0) {
+    return "Our experienced team of legal professionals is ready to assist you. Please visit our Team page to learn more about our attorneys."
+  }
+  
+  const team = knowledge.map(k => `• ${k.title}`).join('\n')
+  return `Our team includes:\n\n${team}\n\nWould you like to schedule a consultation with one of our attorneys?`
+}
+
+function formatFirmInfoResponse(knowledge: KnowledgeResult[]): string {
+  const info = knowledge[0]
+  if (!info) {
+    return "Ogetto, Otachi & Co. Advocates is a leading law firm in Kenya. We're located at Sifa Towers, 7th Floor, Ring Road Kilimani. Contact us at +254 20 2722470 or info@law-consults.org"
+  }
+  
+  return info.content
+}
+
+function formatNewsResponse(knowledge: KnowledgeResult[]): string {
+  if (knowledge.length === 0) {
+    return "Stay updated with our latest news and insights. Visit our News page for recent updates."
+  }
+  
+  const news = knowledge.slice(0, 3).map(k => `• ${k.title}`).join('\n')
+  return `Here are our latest updates:\n\n${news}\n\nVisit our News page to read more.`
+}
+
+function formatCareersResponse(knowledge: KnowledgeResult[]): string {
+  if (knowledge.length === 0) {
+    return "We're always looking for talented legal professionals to join our team. Visit our Careers page to see current openings."
+  }
+  
+  const jobs = knowledge.map(k => `• ${k.title}`).join('\n')
+  return `We have the following positions available:\n\n${jobs}\n\nVisit our Careers page to apply.`
+}
 ```
 
 
@@ -1127,4 +1181,247 @@ function calculateDelay(attempt: number, config: RetryConfig): number {
   }
 }
 ```
+
+
+## Testing Strategy
+
+### Unit Tests
+
+Test individual components in isolation.
+
+```typescript
+describe('DualStorageManager', () => {
+  it('should write to primary storage first', async () => {
+    const manager = new DualStorageManager()
+    const result = await manager.create('appointment', mockData)
+    
+    expect(supabase.from).toHaveBeenCalledWith('appointments')
+    expect(result.primaryResult.success).toBe(true)
+  })
+  
+  it('should queue secondary write after primary success', async () => {
+    const manage
+
+
+### Rule-Based Chatbot Benefits
+
+1. **Zero External Costs** - No API calls to external AI services
+2. **Predictable Responses** - Consistent, controlled messaging
+3. **Fast Response Times** - No network latency from external APIs
+4. **Privacy** - All data stays within your infrastructure
+5. **Easy to Maintain** - Simple to update responses and add new intents
+6. **Reliable** - No dependency on external service availability
+
+### Chatbot Response Templates
+
+```typescript
+const RESPONSE_TEMPLATES = {
+  welcome: "Hello! I'm here to help you learn more about Ogetto, Otachi & Co. Advocates. How can I assist you today?",
+  
+  appointment_prompt: "I'd be happy to help you schedule a consultation! Please fill out the appointment form below with your preferred date and time.",
+  
+  contact_prompt: "I can help you send a message to our team. Please fill out the contact form below and we'll get back to you within 24 hours.",
+  
+  practice_areas_intro: "We specialize in several areas of law including:",
+  
+  team_intro: "Our experienced team of legal professionals includes:",
+  
+  firm_info: "Ogetto, Otachi & Co. Advocates is a leading law firm in Kenya. We're located at:\n\nSifa Towers, 7th Floor\nRing Road Kilimani, Lenana Road Junction\nNairobi, Kenya\n\nContact us:\nPhone: +254 20 2722470\nEmail: info@law-consults.org\n\nBusiness Hours:\nMonday - Friday: 8:00 AM - 6:00 PM\nSaturday: Closed\nSunday: Closed",
+  
+  fallback: "I'm not sure I understand. I can help you with:\n• Learning about our practice areas\n• Meeting our team\n• Booking an appointment\n• Sending a message to our staff\n• Finding our contact information\n\nWhat would you like to know?",
+  
+  goodbye: "Thank you for chatting with us! If you need further assistance, feel free to contact us directly or book an appointment."
+}
+```
+
+## Testing Strategy
+
+### Unit Tests
+
+```typescript
+describe('DualStorageManager', () => {
+  test('should write to Supabase first, then Hygraph', async () => {
+    const result = await dualStorage.create('appointment', mockData)
+    expect(result.primaryResult.success).toBe(true)
+    expect(result.secondaryResult.success).toBe(true)
+  })
+  
+  test('should succeed if primary succeeds but secondary fails', async () => {
+    mockHygraph.create.mockRejectedValue(new Error('Hygraph down'))
+    const result = await dualStorage.create('appointment', mockData)
+    expect(result.success).toBe(true)
+    expect(result.syncStatus).toBe('pending')
+  })
+  
+  test('should fail if primary storage fails', async () => {
+    mockSupabase.create.mockRejectedValue(new Error('Supabase down'))
+    await expect(dualStorage.create('appointment', mockData)).rejects.toThrow()
+  })
+})
+
+describe('ChatbotService', () => {
+  test('should detect appointment intent', async () => {
+    const intent = await chatbot.detectIntent('I want to book an appointment')
+    expect(intent.type).toBe(ChatbotIntent.BOOK_APPOINTMENT)
+  })
+  
+  test('should retrieve relevant knowledge', async () => {
+    const knowledge = await chatbot.retrieveKnowledge('corporate law')
+    expect(knowledge.length).toBeGreaterThan(0)
+    expect(knowledge[0].content_type).toBe('practice_areas')
+  })
+  
+  test('should generate template-based response', async () => {
+    const response = await chatbot.generateResponse('book appointment', intent, knowledge, context)
+    expect(response.requiresForm).toBe(true)
+    expect(response.formType).toBe('appointment')
+  })
+})
+```
+
+### Integration Tests
+
+```typescript
+describe('Form Submission Flow', () => {
+  test('should save appointment to both systems and send notifications', async () => {
+    const result = await submitAppointment(mockAppointmentData)
+    
+    // Check Supabase
+    const supabaseRecord = await supabase.from('appointments').select().eq('id', result.id).single()
+    expect(supabaseRecord.data).toBeDefined()
+    
+    // Check Hygraph
+    const hygraphRecord = await hygraph.query({ appointment: { supabaseId: result.id } })
+    expect(hygraphRecord.data).toBeDefined()
+    
+    // Check notifications sent
+    expect(result.notification_sent).toBe(true)
+  })
+})
+
+describe('Sync Service', () => {
+  test('should reconcile differences between systems', async () => {
+    const report = await syncService.reconcile('practice_areas')
+    expect(report.missing_in_hygraph).toHaveLength(0)
+    expect(report.missing_in_supabase).toHaveLength(0)
+  })
+})
+```
+
+### End-to-End Tests
+
+```typescript
+describe('User Journey', () => {
+  test('user can book appointment through chatbot', async () => {
+    // Open chatbot
+    await page.click('[data-testid="chatbot-button"]')
+    
+    // Send message
+    await page.type('[data-testid="chatbot-input"]', 'I want to book an appointment')
+    await page.click('[data-testid="chatbot-send"]')
+    
+    // Verify form appears
+    await page.waitForSelector('[data-testid="appointment-form"]')
+    
+    // Fill form
+    await page.type('[name="name"]', 'John Doe')
+    await page.type('[name="email"]', 'john@example.com')
+    await page.select('[name="practice_area"]', 'Corporate Law')
+    await page.type('[name="preferred_date"]', '2025-02-15')
+    await page.select('[name="preferred_time"]', '10:00 AM')
+    
+    // Submit
+    await page.click('[data-testid="submit-appointment"]')
+    
+    // Verify success message
+    await page.waitForSelector('[data-testid="success-message"]')
+  })
+})
+```
+
+## Deployment Strategy
+
+### Phase 1: Schema Setup (Week 1)
+1. Create Hygraph models for all content types
+2. Add sync fields to existing Supabase tables
+3. Create new Supabase tables (firm_information)
+4. Set up database indexes for performance
+
+### Phase 2: Core Sync Implementation (Week 2-3)
+1. Implement DualStorageManager
+2. Implement SyncService with retry logic
+3. Create sync dashboard for monitoring
+4. Test bidirectional sync
+
+### Phase 3: Form Integration (Week 4)
+1. Update appointment form to use dual storage
+2. Update contact form to use dual storage
+3. Integrate Mailjet notifications
+4. Test end-to-end form submission flow
+
+### Phase 4: Chatbot Implementation (Week 5)
+1. Implement rule-based intent detection
+2. Create response templates
+3. Integrate knowledge retrieval from both systems
+4. Add chatbot UI to frontend
+5. Test chatbot interactions
+
+### Phase 5: Admin Tools (Week 6)
+1. Create firm information management UI
+2. Add sync status monitoring
+3. Implement manual sync triggers
+4. Add reconciliation tools
+
+### Phase 6: Testing & Launch (Week 7)
+1. Comprehensive testing
+2. Performance optimization
+3. Documentation
+4. Production deployment
+
+## Monitoring & Maintenance
+
+### Key Metrics
+
+```typescript
+interface SystemMetrics {
+  // Storage metrics
+  supabase_write_latency: number
+  hygraph_write_latency: number
+  sync_success_rate: number
+  sync_lag: number // Time between primary and secondary write
+  
+  // Form submission metrics
+  appointment_submission_rate: number
+  contact_submission_rate: number
+  form_error_rate: number
+  
+  // Notification metrics
+  email_delivery_rate: number
+  email_bounce_rate: number
+  
+  // Chatbot metrics
+  chatbot_sessions: number
+  intent_detection_accuracy: number
+  form_conversion_rate: number // Users who complete forms after chatbot interaction
+  
+  // Sync health
+  records_out_of_sync: number
+  sync_conflicts: number
+  failed_syncs: number
+}
+```
+
+### Alerts
+
+1. **Critical**: Primary storage failure
+2. **High**: Sync failure rate > 10%
+3. **Medium**: Email delivery rate < 90%
+4. **Low**: Chatbot session errors
+
+### Maintenance Tasks
+
+- **Daily**: Review sync status, check for conflicts
+- **Weekly**: Analyze chatbot performance, update response templates
+- **Monthly**: Review and optimize database queries, update knowledge base
+- **Quarterly**: Full system audit, performance review
 
