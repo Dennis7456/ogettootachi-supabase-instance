@@ -416,7 +416,7 @@ const template = `<!DOCTYPE html>
 
     // Replace template variables
     const timestamp = new Date().toLocaleString();
-    const loginLink = `${new URL(Deno.env.get('SUPABASE_URL') ?? '').origin}/login`;
+    const loginLink = Deno.env.get('FRONTEND_URL') || 'https://ootlaw.co.ke/login';
     
     const html = template
       .replace(/\{\{LOGIN_LINK\}\}/g, loginLink)
@@ -428,7 +428,7 @@ Dear ${fullName},
 
 Your password has been successfully updated for your account at Ogetto, Otachi & Company Advocates.
 
-You can now log in with your new password at: ${loginLink}
+You can now log in with your new password at: https://ootlaw.co.ke/login
 
 Password updated on: ${timestamp}
 
@@ -441,8 +441,8 @@ Ogetto, Otachi & Company Advocates`;
       Messages: [
         {
           From: {
-            Email: 'support@anydayessay.com',
-            Name: 'Ogetto, Otachi & Company Advocates'
+            Email: Deno.env.get('MAILJET_SENDER_EMAIL') || 'info@ootlaw.co.ke',
+            Name: Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Co. Advocates'
           },
           To: [
             {

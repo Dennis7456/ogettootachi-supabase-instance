@@ -15,6 +15,8 @@ async function sendEmail(emailData: EmailData) {
   try {
     const mailjetApiKey = Deno.env.get('MAILJET_API_KEY');
     const mailjetApiSecret = Deno.env.get('MAILJET_API_SECRET');
+    const senderEmail = Deno.env.get('MAILJET_SENDER_EMAIL') || 'info@ootlaw.co.ke';
+    const senderName = Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Co. Advocates';
 
     if (!mailjetApiKey || !mailjetApiSecret) {
       console.log('⚠️ Mailjet credentials not found, logging email instead');
@@ -28,8 +30,8 @@ async function sendEmail(emailData: EmailData) {
       Messages: [
         {
           From: {
-            Email: 'support@anydayessay.com',
-            Name: 'Ogetto, Otachi & Company Advocates'
+            Email: senderEmail,
+            Name: senderName
           },
           To: [
             {

@@ -269,8 +269,8 @@ function contactAdminTemplate(name: string, data: any) {
 async function sendMail({ to, subject, text, html }: { to: string, subject: string, text: string, html: string }) {
   const mailjetApiKey = Deno.env.get('MAILJET_API_KEY')
   const mailjetApiSecret = Deno.env.get('MAILJET_API_SECRET')
-  const senderEmail = Deno.env.get('MAILJET_SENDER_EMAIL') || 'support@anydayessay.com'
-  const senderName = Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Company Advocates'
+  const senderEmail = Deno.env.get('MAILJET_SENDER_EMAIL') || 'info@ootlaw.co.ke'
+  const senderName = Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Co. Advocates'
 
   if (!mailjetApiKey || !mailjetApiSecret) {
     console.log('⚠️ Mailjet credentials missing; log only', { to, subject })

@@ -115,7 +115,7 @@ serve(async (req) => {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            to: 'admin@ogettootachi.com', // Replace with actual admin email
+            to: 'info@ootlaw.co.ke', // Admin notification email
             subject: `New Job Application - ${jobData?.title || 'Job Position'}`,
             template: 'admin-application-notification',
             templateData: {

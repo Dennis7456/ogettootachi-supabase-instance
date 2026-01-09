@@ -444,8 +444,8 @@ Ogetto, Otachi & Company Advocates`;
       Messages: [
         {
           From: {
-            Email: 'support@anydayessay.com',
-            Name: 'Ogetto, Otachi & Company Advocates'
+            Email: Deno.env.get('MAILJET_SENDER_EMAIL') || 'info@ootlaw.co.ke',
+            Name: Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Co. Advocates'
           },
           To: [
             {
@@ -564,7 +564,7 @@ serve(async (req) => {
     const isDevelopment = Deno.env.get('ENVIRONMENT') === 'development';
     const frontendUrl = isDevelopment 
       ? (Deno.env.get('FRONTEND_URL_DEV') || 'http://localhost:5173')
-      : (Deno.env.get('FRONTEND_URL') || 'https://ogetto-otachi-law-firm.web.app');
+      : (Deno.env.get('FRONTEND_URL') || 'https://ootlaw.co.ke');
     
     console.log('🔗 Environment:', isDevelopment ? 'development' : 'production');
     console.log('🔗 Frontend URL:', frontendUrl);

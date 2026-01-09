@@ -23,7 +23,7 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
     // Get the request body
-    const { to, subject, template, templateData, from = 'careers@ogettootachi.com' }: EmailData = await req.json()
+    const { to, subject, template, templateData, from = 'info@ootlaw.co.ke' }: EmailData = await req.json()
 
     if (!to || !subject || !template || !templateData) {
       return withCorsJson({ error: 'Missing required fields: to, subject, template, templateData' }, 400, req)

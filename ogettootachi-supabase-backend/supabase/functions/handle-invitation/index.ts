@@ -373,7 +373,7 @@ async function sendInvitationEmail(email: string, fullName: string, invitationTo
     }
 
     // Get frontend base URL for invitation link from env or default
-    const inviteRedirectBaseUrl = Deno.env.get('INVITE_REDIRECT_BASE_URL') || 'http://localhost:5173';
+    const inviteRedirectBaseUrl = Deno.env.get('INVITE_REDIRECT_BASE_URL') || 'https://ootlaw.co.ke';
     
     // Generate invitation URL
     const invitationUrl = `${inviteRedirectBaseUrl}/invitation-accept?token=${invitationToken}&type=invite`;
@@ -388,8 +388,8 @@ async function sendInvitationEmail(email: string, fullName: string, invitationTo
       Messages: [
         {
           From: {
-            Email: "support@anydayessay.com",
-            Name: "Ogetto, Otachi & Company Advocates"
+            Email: Deno.env.get('MAILJET_SENDER_EMAIL') || 'info@ootlaw.co.ke',
+            Name: Deno.env.get('MAILJET_SENDER_NAME') || 'Ogetto, Otachi & Co. Advocates'
           },
           To: [
             {
